@@ -219,7 +219,7 @@ jobs:
 
             - name: Build workspace dependencies (html-eslint)
               working-directory: html-eslint
-              run: yarn build --filter='@html-eslint/eslint-plugin^...'
+              run: yarn run build --filter='@html-eslint/eslint-plugin^...'
 
             - name: Run TSC
               working-directory: html-eslint/packages/eslint-plugin
