@@ -1,0 +1,16 @@
+name: Restore build output
+description: Unpack the build output (packages' dist/ and examples' .next/) that the Build job of this workflow run uploaded.
+
+runs:
+  using: composite
+  steps:
+    - name: Download build output
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.run_id }}
+      run: gh run download "$RUN_ID" --name build-output --dir "$RUNNER_TEMP/build-output"
+    - name: Unpack build output
+      shell: bash
+      run: tar -xzf "$(find "$RUNNER_TEMP/build-output" -name build-output.tar.gz -print -quit)"
