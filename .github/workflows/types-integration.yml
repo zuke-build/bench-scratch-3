@@ -207,6 +207,10 @@ jobs:
                   npm install --legacy-peer-deps
                   npm install --no-save --legacy-peer-deps ../eslint
 
+            - name: Build workspace dependencies (html-eslint)
+              working-directory: html-eslint
+              run: npm run build
+
             - name: Run TSC
               working-directory: html-eslint/packages/eslint-plugin
               run: npx tsc --noEmit -p tsconfig.json
